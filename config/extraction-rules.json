@@ -1,0 +1,79 @@
+{
+	"$schema": "./extraction-rules.schema.json",
+	"version": "1.0.0",
+	"description": "性能分析提取规则配置",
+	"thresholds": {
+		"performance": {
+			"slowResource": 500,
+			"blockingDelay": 50,
+			"longTask": 50,
+			"largeResource": 1048576,
+			"slowDomContentLoaded": 2000,
+			"slowPageLoad": 3000
+		},
+		"coreWebVitals": {
+			"fcp": {
+				"good": 1800,
+				"needsImprovement": 3000
+			},
+			"lcp": {
+				"good": 2500,
+				"needsImprovement": 4000
+			},
+			"cls": {
+				"good": 0.1,
+				"needsImprovement": 0.25
+			},
+			"fid": {
+				"good": 100,
+				"needsImprovement": 300
+			}
+		}
+	},
+	"resourceTypes": {
+		"critical": ["document", "stylesheet", "script"],
+		"important": ["font", "image"],
+		"optional": ["media", "other"],
+		"cacheable": ["stylesheet", "script", "font", "image"],
+		"compressible": ["text/html", "text/css", "application/javascript", "application/json"]
+	},
+	"analysisOptions": {
+		"enableHarAnalysis": true,
+		"enableTimelineAnalysis": true,
+		"enableBlockingAnalysis": true,
+		"enableResourceAnalysis": true,
+		"enableCoreWebVitalsAnalysis": true,
+		"enableOptimizationSuggestions": true,
+		"maxProblemsPerCategory": 10,
+		"minImpactThreshold": 100
+	},
+	"outputOptions": {
+		"generateMarkdown": true,
+		"generateJson": true,
+		"includeRawData": false,
+		"includeTimestamps": true,
+		"sortByImpact": true
+	},
+	"problemCategories": {
+		"blocking": {
+			"enabled": true,
+			"priority": "high",
+			"description": "阻塞渲染的问题"
+		},
+		"resource": {
+			"enabled": true,
+			"priority": "medium",
+			"description": "资源加载问题"
+		},
+		"timing": {
+			"enabled": true,
+			"priority": "medium",
+			"description": "时序相关问题"
+		},
+		"layout": {
+			"enabled": true,
+			"priority": "low",
+			"description": "布局偏移问题"
+		}
+	}
+}
