@@ -1,0 +1,16 @@
+# 输入文件目录
+
+将你的 HAR 文件或 Performance Timeline JSON 文件放在这里进行分析。
+
+## 示例
+
+```bash
+npx sc-performance-util analyze input/your-file.har
+```
+
+## 支持的文件格式
+
+- `.har` - HTTP Archive 文件
+- `.json` - Performance Timeline 文件
+
+

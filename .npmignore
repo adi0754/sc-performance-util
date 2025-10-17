@@ -1,0 +1,37 @@
+# Development and testing
+tests/
+input/
+results/
+
+# Development tools
+.vscode/
+.idea/
+*.log
+*.swp
+*.swo
+
+# Git
+.git/
+.gitignore
+.gitattributes
+
+# CI/CD
+.github/
+.gitlab-ci.yml
+
+# Temporary files
+*.tmp
+.DS_Store
+Thumbs.db
+
+# Documentation to exclude
+QUICK_START.md
+CHANGELOG.md
+
+# Keep only essential docs in package
+*.md
+!README.md
+
+# Other
+.cursor/
+test-data/

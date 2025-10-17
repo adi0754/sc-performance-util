@@ -1,0 +1,16 @@
+# 输出结果目录
+
+分析结果会默认保存在这个目录中。
+
+## 生成的文件
+
+- `*-extracted.json` - 结构化的性能数据
+- `*-ai-prompt.md` - AI 分析友好的 Markdown 报告
+
+## 自定义输出目录
+
+```bash
+npx sc-performance-util analyze file.har -o ./custom-output
+```
+
+

@@ -1,35 +1,57 @@
 {
-	"name": "performance-util",
-	"version": "1.0.0",
-	"description": "性能数据提取和问题识别工具，从HAR和Performance Timeline大文件中提取关键性能问题，生成精准的AI分析输入",
-	"main": "src/extract.js",
-	"type": "module",
-	"scripts": {
-		"extract": "node src/extract.js",
-		"test": "echo \"Error: no test specified\" && exit 1",
-		"format": "biome format --write .",
-		"lint": "biome lint .",
-		"check": "biome check .",
-		"fix": "biome check --write ."
-	},
-	"keywords": [
-		"performance",
-		"har",
-		"timeline",
-		"web-vitals",
-		"analysis",
-		"optimization"
-	],
-	"author": "",
-	"license": "MIT",
-	"packageManager": "pnpm@10.12.1",
-	"engines": {
-		"node": ">=18.0.0"
-	},
-	"devDependencies": {
-		"@biomejs/biome": "^2.2.4"
-	},
-	"dependencies": {
-		"chalk": "5.3.0"
-	}
+  "name": "sc-performance-util",
+  "version": "1.0.0",
+  "description": "专业的Web性能数据提取和分析工具，支持HAR和Performance Timeline文件分析，自动生成AI分析友好的报告",
+  "main": "src/extract.js",
+  "type": "module",
+  "bin": {
+    "sc-performance-util": "./bin/cli.js"
+  },
+  "scripts": {
+    "start": "node bin/cli.js",
+    "extract": "node src/extract.js",
+    "format": "biome format --write .",
+    "lint": "biome lint .",
+    "check": "biome check .",
+    "fix": "biome check --write ."
+  },
+  "keywords": [
+    "performance",
+    "har",
+    "timeline",
+    "web-vitals",
+    "analysis",
+    "optimization",
+    "npx",
+    "cli",
+    "web-performance"
+  ],
+  "files": [
+    "bin/",
+    "src/",
+    "config/",
+    "README.md"
+  ],
+  "author": "adi0754",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/adi0754/sc-performance-util.git"
+  },
+  "bugs": {
+    "url": "https://github.com/adi0754/sc-performance-util/issues"
+  },
+  "homepage": "https://github.com/adi0754/sc-performance-util#readme",
+  "packageManager": "pnpm@10.12.1",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.2.4"
+  },
+  "dependencies": {
+    "chalk": "5.3.0",
+    "inquirer": "^12.10.0",
+    "ora": "^9.0.0"
+  }
 }

@@ -1,122 +1,122 @@
 {
-	"$schema": "http://json-schema.org/draft-07/schema#",
-	"title": "Performance Extraction Rules Configuration",
-	"description": "Configuration schema for performance analysis extraction rules",
-	"type": "object",
-	"properties": {
-		"version": {
-			"type": "string",
-			"description": "Configuration version"
-		},
-		"description": {
-			"type": "string",
-			"description": "Configuration description"
-		},
-		"thresholds": {
-			"type": "object",
-			"properties": {
-				"performance": {
-					"type": "object",
-					"properties": {
-						"slowResource": {
-							"type": "number",
-							"description": "Threshold for slow resource loading (ms)",
-							"minimum": 0
-						},
-						"blockingDelay": {
-							"type": "number",
-							"description": "Threshold for blocking delay (ms)",
-							"minimum": 0
-						},
-						"longTask": {
-							"type": "number",
-							"description": "Threshold for long tasks (ms)",
-							"minimum": 0
-						},
-						"largeResource": {
-							"type": "number",
-							"description": "Threshold for large resources (bytes)",
-							"minimum": 0
-						},
-						"slowDomContentLoaded": {
-							"type": "number",
-							"description": "Threshold for slow DOM content loaded (ms)",
-							"minimum": 0
-						},
-						"slowPageLoad": {
-							"type": "number",
-							"description": "Threshold for slow page load (ms)",
-							"minimum": 0
-						}
-					},
-					"required": ["slowResource", "blockingDelay", "longTask", "largeResource"]
-				},
-				"coreWebVitals": {
-					"type": "object",
-					"properties": {
-						"fcp": {
-							"type": "object",
-							"properties": {
-								"good": { "type": "number", "minimum": 0 },
-								"needsImprovement": { "type": "number", "minimum": 0 }
-							}
-						},
-						"lcp": {
-							"type": "object",
-							"properties": {
-								"good": { "type": "number", "minimum": 0 },
-								"needsImprovement": { "type": "number", "minimum": 0 }
-							}
-						},
-						"cls": {
-							"type": "object",
-							"properties": {
-								"good": { "type": "number", "minimum": 0 },
-								"needsImprovement": { "type": "number", "minimum": 0 }
-							}
-						},
-						"fid": {
-							"type": "object",
-							"properties": {
-								"good": { "type": "number", "minimum": 0 },
-								"needsImprovement": { "type": "number", "minimum": 0 }
-							}
-						}
-					}
-				}
-			},
-			"required": ["performance", "coreWebVitals"]
-		},
-		"resourceTypes": {
-			"type": "object",
-			"properties": {
-				"critical": {
-					"type": "array",
-					"items": { "type": "string" }
-				},
-				"important": {
-					"type": "array",
-					"items": { "type": "string" }
-				},
-				"optional": {
-					"type": "array",
-					"items": { "type": "string" }
-				}
-			}
-		},
-		"analysisOptions": {
-			"type": "object",
-			"properties": {
-				"enableHarAnalysis": { "type": "boolean" },
-				"enableTimelineAnalysis": { "type": "boolean" },
-				"enableBlockingAnalysis": { "type": "boolean" },
-				"enableResourceAnalysis": { "type": "boolean" },
-				"enableCoreWebVitalsAnalysis": { "type": "boolean" },
-				"enableOptimizationSuggestions": { "type": "boolean" },
-				"maxProblemsPerCategory": { "type": "number", "minimum": 1 },
-				"minImpactThreshold": { "type": "number", "minimum": 0 }
-			}
-		}
-	},
-	"required": ["version", "thresholds", "resourceTypes", "analysisOptions"]
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Performance Extraction Rules Configuration",
+  "description": "Configuration schema for performance analysis extraction rules",
+  "type": "object",
+  "properties": {
+    "version": {
+      "type": "string",
+      "description": "Configuration version"
+    },
+    "description": {
+      "type": "string",
+      "description": "Configuration description"
+    },
+    "thresholds": {
+      "type": "object",
+      "properties": {
+        "performance": {
+          "type": "object",
+          "properties": {
+            "slowResource": {
+              "type": "number",
+              "description": "Threshold for slow resource loading (ms)",
+              "minimum": 0
+            },
+            "blockingDelay": {
+              "type": "number",
+              "description": "Threshold for blocking delay (ms)",
+              "minimum": 0
+            },
+            "longTask": {
+              "type": "number",
+              "description": "Threshold for long tasks (ms)",
+              "minimum": 0
+            },
+            "largeResource": {
+              "type": "number",
+              "description": "Threshold for large resources (bytes)",
+              "minimum": 0
+            },
+            "slowDomContentLoaded": {
+              "type": "number",
+              "description": "Threshold for slow DOM content loaded (ms)",
+              "minimum": 0
+            },
+            "slowPageLoad": {
+              "type": "number",
+              "description": "Threshold for slow page load (ms)",
+              "minimum": 0
+            }
+          },
+          "required": ["slowResource", "blockingDelay", "longTask", "largeResource"]
+        },
+        "coreWebVitals": {
+          "type": "object",
+          "properties": {
+            "fcp": {
+              "type": "object",
+              "properties": {
+                "good": { "type": "number", "minimum": 0 },
+                "needsImprovement": { "type": "number", "minimum": 0 }
+              }
+            },
+            "lcp": {
+              "type": "object",
+              "properties": {
+                "good": { "type": "number", "minimum": 0 },
+                "needsImprovement": { "type": "number", "minimum": 0 }
+              }
+            },
+            "cls": {
+              "type": "object",
+              "properties": {
+                "good": { "type": "number", "minimum": 0 },
+                "needsImprovement": { "type": "number", "minimum": 0 }
+              }
+            },
+            "fid": {
+              "type": "object",
+              "properties": {
+                "good": { "type": "number", "minimum": 0 },
+                "needsImprovement": { "type": "number", "minimum": 0 }
+              }
+            }
+          }
+        }
+      },
+      "required": ["performance", "coreWebVitals"]
+    },
+    "resourceTypes": {
+      "type": "object",
+      "properties": {
+        "critical": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "important": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "optional": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "analysisOptions": {
+      "type": "object",
+      "properties": {
+        "enableHarAnalysis": { "type": "boolean" },
+        "enableTimelineAnalysis": { "type": "boolean" },
+        "enableBlockingAnalysis": { "type": "boolean" },
+        "enableResourceAnalysis": { "type": "boolean" },
+        "enableCoreWebVitalsAnalysis": { "type": "boolean" },
+        "enableOptimizationSuggestions": { "type": "boolean" },
+        "maxProblemsPerCategory": { "type": "number", "minimum": 1 },
+        "minImpactThreshold": { "type": "number", "minimum": 0 }
+      }
+    }
+  },
+  "required": ["version", "thresholds", "resourceTypes", "analysisOptions"]
 }

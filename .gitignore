@@ -30,23 +30,17 @@ pids
 *.seed
 *.pid.lock
 
-# Coverage directory used by tools like istanbul
+# Coverage directory
 coverage/
 *.lcov
-
-# nyc test coverage
 .nyc_output
 
 # Dependency directories
 jspm_packages/
-
-# Optional npm cache directory
 .npm
 
-# Optional eslint cache
+# Optional caches
 .eslintcache
-
-# Optional REPL history
 .node_repl_history
 
 # Output of 'npm pack'
@@ -58,20 +52,13 @@ jspm_packages/
 # dotenv environment variables file
 .env.test
 
-# parcel-bundler cache (https://parceljs.org/)
+# Cache directories
 .cache
 .parcel-cache
 
-# Next.js build output
+# Build outputs
 .next
-
-# Nuxt.js build / generate output
 .nuxt
-dist
-
-# Storybook build outputs
-.out
-.storybook-out
 
 # Temporary folders
 tmp/
@@ -93,13 +80,19 @@ temp/
 ehthumbs.db
 Thumbs.db
 
-# Data files (input/output)
-data/input/*.har
-data/input/*.json
-data/output/*.md
-data/output/*.json
+# User data files (keep structure, ignore content)
+input/*.har
+input/*.json
+!input/.gitkeep
+
+results/*.md
+results/*.json
+!results/.gitkeep
 
 # Test files
 test-data/
 *.test.har
 *.test.json
+
+# Cursor
+.cursor/
